@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pattaya&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap');
+
+.header {
+    background-color: var(--bg); 
+    display: flex;
+    /* align-items: center; */
+    padding: 8px 1rem;
+    position: sticky;
+    transition: all 0.5s;
+    z-index: 1;
+    top: 0;
+    border-bottom: solid 4px var(--sec);
+}
+
+.icon {
+    height: 80px;
+}
+
+.cart {
+    cursor: pointer;
+    z-index: 1;
+}
+
+.heroTxt, .heroTxt::before, .heroTxt::after {
+    font-size: 2rem;
+    padding: 0 2rem;
+    font-family: "Gabarito";
+    transition: all 0.4s;
+    margin: 0;
+    color: var(--sec);
+}
+
+.heroTxt:hover {
+    text-decoration: underline;
+}
+
+.hScrolled {
+    background-color: var(--prim); 
+}
+
+.hScrolled a {
+    color: var(--bgw);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: baseline;
+    padding: 0 2rem;
+}
+
+.heroEl {
+    width: 60%;
+    margin: auto;
+}
+
+.hero h1 {
+    margin: auto;
+    width: fit-content;
+    padding-top: 2rem;
+    text-shadow: 2px 0px black;
+    font-family: "Pattaya";
+    font-weight: 700;
+}
+
+.hero {
+    height: 300px;
+    background-image: url("../hero.webp");
+    background-position: top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: contain;
+}
+
+.heroRedir {
+    font-family: "Gabarito";
+    display: flex;
+    width: 40%;
+    min-width: 165px;
+    max-width: 250px;
+    border-radius: 8px;
+    transition: all 0.4s;
+    background-color: var(--tert);
+    margin-top: 3rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.heroRedir:hover {
+    border: 4px solid var(--sec);
+}
+
+.heroRedir p {
+    color: var(--bgw );
+    padding: 8px;
+    width: fit-content;
+}
+
+.heroRedir img {
+    margin: 0 1rem 0 auto;
+    height: fit-content;
+    align-self: center;
+}
+
+.shopList {
+    position: absolute;
+    right: 0;
+    transition: all 0.4s;
+    background-color: var(--four);
+    top: 0;
+    width: 35%;
+    height: 100vh;
+    /* transform: translateX(300px); */
+    /* transform: translateX(-100vw); */
+    border: none;
+}
+
+.shopList::backdrop {
+    background-color: var(--noBg);
+}
+
+.shopList h2, .shopList p {
+    width: fit-content;
+    padding: 2rem 1rem;
+    margin: 0;
+    font-family: "Roboto Flex";
+} 
+
+.slideIn {
+    transform: translateX(35vw);
+    /* transform: translateX(0px); */
+}
+
+@media (max-width: 800px) {
+    .heroTxt {
+        font-size: 1.5rem;
+        padding: 0 1rem;
+    }
+
+    .hero {
+        background-size: auto;
+        height: 200px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        padding: 1rem 0;
+    }
+
+    .heroRedir {
+        font-size: 0.7rem;
+        /* margin: 1rem auto auto 20%; */
+    }
+
+    .heroRedir p {
+        padding: 4px 8px;
+        margin: 4px 0;
+    }
+
+    .shopList {
+        width: 45%;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .title {
+        padding: 0;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+        padding: 0.5rem 0;
+    }
+
+    .heroTxt {
+        font-size: 1.2rem;
+    }
+
+    .heroRedir {
+        margin: 1rem auto auto 10%;
+    }
+    
+}
+
