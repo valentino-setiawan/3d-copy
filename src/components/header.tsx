@@ -4,28 +4,29 @@ import "./comp.css";
 
 export default function Header() {
   const [scrollSize, setScrollSize] = useState(window.scrollY);
-  const [hidden, setIsHidden] = useState(false);
+  const [hidden, setIsHidden] = useState(0);
   const [navClass, setNavClass] = useState("shopList");
 
   let headerClass = "header";
   window.addEventListener("scroll", () => setScrollSize(window.scrollY));
-  scrollSize > 20
-    ? (headerClass = "header hScrolled")
-    : (headerClass = "header");
+  scrollSize > 20 ? (headerClass = "header hScrolled") : (headerClass = "header");
 
   const revealList = () => {
-    // console.log("casserole");
-    // hidden == false ? setIsHidden(true) : setIsHidden(false);
-    const dialog = document.querySelector("dialog");
-    dialog.open ? dialog.close() : dialog.showModal();
-    // navClass !== "shopList" ? setNavClass("shopList") : setNavClass("shopList slideIn");
-    window.onclick = function (event) {
-      if (event.target == dialog) {
-        dialog.close();
-        // dialog.remove();
-      }
-    };
-  };
+    console.log("casserole");
+    hidden == 0 ? setIsHidden(1) : setIsHidden(0);
+    navClass !== "shopList" ? setNavClass("shopList") : setNavClass("shopList slideIn");
+  }
+
+  window.onclick = (e) => {
+
+    const clickOut = document.getElementById("void");
+
+    if (e.target == clickOut) {
+      console.log("yay");
+      setNavClass("shopList");
+      setIsHidden(0); 
+    } 
+  }
 
   return (
     <header className={headerClass}>

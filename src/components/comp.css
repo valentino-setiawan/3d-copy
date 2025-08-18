@@ -9,7 +9,7 @@
     padding: 8px 1rem;
     position: sticky;
     transition: all 0.5s;
-    z-index: 1;
+    z-index: 2;
     top: 0;
     border-bottom: solid 4px var(--sec);
 }
@@ -20,20 +20,24 @@
 
 .cart {
     cursor: pointer;
+    height: fit-content;
+    margin: 1.5rem auto;
+    /* background-color: var(--four); */
     z-index: 1;
 }
 
-.heroTxt, .heroTxt::before, .heroTxt::after {
+.heroTxt {
     font-size: 2rem;
     padding: 0 2rem;
     font-family: "Gabarito";
-    transition: all 0.4s;
+    transition: all 0.5s;
     margin: 0;
     color: var(--sec);
 }
 
 .heroTxt:hover {
     text-decoration: underline;
+    color: var(--sec);
 }
 
 .hScrolled {
@@ -73,6 +77,7 @@
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: contain;
+    border-bottom: 4px solid var(--prim );
 }
 
 .heroRedir {
@@ -111,30 +116,140 @@
     transition: all 0.4s;
     background-color: var(--four);
     top: 0;
-    width: 35%;
+    width: 0;
     height: 100vh;
-    /* transform: translateX(300px); */
-    /* transform: translateX(-100vw); */
-    border: none;
-}
-
-.shopList::backdrop {
-    background-color: var(--noBg);
+    transform: translateX(300px);
+    border-left: var(--prim) 4px solid;
 }
 
 .shopList h2, .shopList p {
-    width: fit-content;
+    /* width: fit-content; */
     padding: 2rem 1rem;
     margin: 0;
     font-family: "Roboto Flex";
 } 
 
-.slideIn {
-    transform: translateX(35vw);
-    /* transform: translateX(0px); */
+.shopList h2 {
+    width: 100%;
+    background-color: var(--sec);
+    text-align: left;
+    /* border: 4px solid var(--prim); */
 }
 
-@media (max-width: 800px) {
+.shopList p {
+    /* margin-top: 25vh; */
+    /* height: 100%;    */
+    /* border-left: 4px solid var(--prim); */
+
+}
+
+.slideIn {
+    transform: translateX(0px);
+    width: 45%;
+}
+
+.sampler {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.sampleText {
+    font-family: ;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: 380;
+    margin: 1rem 0;
+}
+
+.sampleImg {
+    width: fit-content; 
+    transition: all 0.4s;
+    /* background-color: var(--four); */
+    margin: 0 2.5vw;
+}
+
+.sampleImg img:hover {
+    transform: scale(1.08) translateY(-0.5rem);
+}
+
+
+.sampleImg img {
+    transition: all 0.4s;
+    width: 25vw;
+    border: 4px solid var(--tert);
+    border-radius: 8px;
+}
+
+.sampleImg img:hover {
+    /* width: 30vw; */
+}       
+
+.sampleName {
+    width: fit-content;
+    font-size: clamp(1rem, 2vw, 2rem);
+    color: var(--four);
+    font-weight: 500;
+    margin: auto;
+}
+
+.cartAdd {
+    /* padding: 4px 8px; */
+
+    border-radius: 4px;
+    width: fit-content;
+    margin: auto;
+    position: relative;
+    bottom: 14vh;
+
+    border: solid 2px;
+    border-color: var(--sec);
+    /* background-color: var(--prim); */
+}
+
+.cartAddBtn {
+    display: flex;
+    background-color: var(--transp);
+    padding: 4px;
+}
+
+.cartAddBtn p {
+    margin: 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.openImg {
+    /* height: 60vh; */
+    max-width: 40vw;
+    /* padding: 1rem 0; */
+    margin: 0 auto;
+}
+
+.main {
+    display: flex;
+    border-top: 4px solid var(--prim);
+    background-color: var(--tert);
+    padding: 1rem 0;
+}
+
+.main h1, .main p, .main strong {
+    color: var(--four);
+    width: fit-content;
+    font-family: "Gabarito";
+    margin: 0 auto ;
+    padding: 1rem;
+}
+
+.main p {
+    text-align:justify;
+}
+
+@media (max-width: 1000px) { 
+    .heroRedir p{
+        margin: 0;
+    }
+}
+
+@media (max-width: 840px) {
     .heroTxt {
         font-size: 1.5rem;
         padding: 0 1rem;
@@ -157,16 +272,49 @@
 
     .heroRedir p {
         padding: 4px 8px;
-        margin: 4px 0;
+        margin: 0;
     }
 
-    .shopList {
-        width: 45%;
+    .shopList h2{
+        font-size: 1.2rem;
     }
+
+    .shopList p {
+        font-size: 1rem;
+    }
+
+    .sampleImg {
+        /* width: 200px; */
+        /* max-width: 50vw; */
+    }
+
+    .main {
+        flex-direction: column;
+    }
+
+    .main h1 {
+        display: none;
+    }
+
+    .main::before {
+        content: "Terkenal seluruh dunia";
+        align-self: center;
+        /* position: absolute; */
+        /* left: auto;
+        right: auto; */
+        /* padding-bottom: 1rem; */
+        color: var(--four);
+        width: fit-content;
+        font-family: "Gabarito";
+        font-weight: 700;
+        font-size: 2rem;
+    }
+
+
 
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
 
     .title {
         padding: 0;
@@ -184,6 +332,23 @@
     .heroRedir {
         margin: 1rem auto auto 10%;
     }
+
+    .shopList h2{
+        font-size: 1rem;
+        /* padding: 1rem 0.5rem; */
+    }
+
+    .sampler {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .sampleImg img{
+        width: 40vw;
+        /* transform: scale(1.1); */
+    }
+
     
 }
 
