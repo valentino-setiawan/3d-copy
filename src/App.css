@@ -3,12 +3,18 @@
 :root {
   --transp: rgba(0,0,0,0);
   --noBg: rgba(0,0,0,0.9);
+  --shadow: rgb(0, 0, 0);
+  --notif: hsl(33, 90%, 49%);
   --bg: hsl(25, 28%, 80%);
+  --bg2: hsl(26, 13%, 61%);
+  --bg3: hsl(26, 13%, 41%);
   --bgw: hsl(25, 28%, 90%);
-  --prim: hsl(240, 37%, 60%);
+  --prim: hsla(240, 37%, 60%, 0.664);
   --sec: hsl(240, 37%, 40%);
   --tert: hsl(240, 37%, 70%);
   --four: hsl(240, 37%, 30%);
+  --err: hsl(0, 75%, 42%);
+  --bxSh: 4px 4px 8px var(--shadow);
 }
 
 body {

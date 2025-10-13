@@ -1,8 +1,10 @@
 export default function Opener() {
     return (
         <main className="main">
-            <img className="openImg" src="../assets/cass.jpg" />
-            <section>
+            <section className="openImgCont">
+                <img className="openImg" src="../assets/cass.jpg" />
+            </section>
+            <section style={{marginBottom: "2rem"}}>
                 <h1>Terkenal seluruh dunia</h1>
                 <p>
                     Selama 19 Generasi kita menjadi pusat pakaian dunia.

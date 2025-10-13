@@ -7,7 +7,8 @@ import Collapse from "@mui/material/Collapse";
 import { useEffect, useState, useLayoutEffect } from "react";
 import styled from "@emotion/styled";
 import { Badge, badgeClasses } from "@mui/material";
-import { Items } from "../utils/export";
+import Switch from "@mui/material/Switch";
+import Grow from "@mui/material/Grow";
 
 const CartBadge = styled(Badge)`
   & .${badgeClasses.badge} {
@@ -16,39 +17,9 @@ const CartBadge = styled(Badge)`
   }
 `;
 
-export default function AddBtn({ id, onAdd }) {
+export default function AddBtn({ id, onAdd, selection, classes }) {
   const [open, setIsOpen] = useState(false);
-  // const [preValue, setPreValue] = useState()
-  const [itemLI, setItemLI] = useState();
   const [alertAmount, setAlertAmount] = useState(0);
-
-  function determine() {
-    if (localStorage.length == 0) {
-      setItemLI([]);
-    } else {
-      setItemLI([JSON.parse(localStorage.getItem("list"))]);
-      // console.log(preValue);
-    }
-  }
-  useLayoutEffect(() => {
-    // if (localStorage.length == 0) {
-    //   setPreValue([])
-    // } else {
-    //   setPreValue([JSON.parse(localStorage.getItem("list"))]);
-    //   console.log(preValue);
-    //   setItemLI([...itemLI, JSON.parse(localStorage.getItem("list"))]);
-    //   console.log(itemLI);
-    // }
-  }, [])
-
-  useEffect(() => {
-    determine();
-    console.log(`array is ${itemLI}`);
-    if (localStorage.length > 0) {
-      // setItemLI([JSON.parse(localStorage.getItem("list"))]);
-      // console.log(itemLI);
-    }
-  }, []);
 
   function addItem() {
     if (open) return;
@@ -64,21 +35,15 @@ export default function AddBtn({ id, onAdd }) {
   }
 
   function sendToCart() {
-    if (typeof Storage !== undefined  || localStorage.length == 0) {
-      localStorage.setItem("list", JSON.stringify(Items[id]));
-      console.log("a")
-      // onAdd();
-      // if (onAdd) onAdd();
-    } else if (localStorage.length !== 0) {
-      setItemLI([...itemLI, JSON.stringify(Items[id])]);
-      console.log(itemLI);
-    } else {
-      console.log("error");
+    if (typeof Storage !== undefined) {
+      // Add to localStorage if needed
+      // Call onAdd with the item
+      if (onAdd) onAdd(selection[id]);
     }
   }
 
   return (
-    <section className="cartAdd">
+    <section className={classes}>
       <button
         className="cartAddBtn"
         onClick={() => {
@@ -101,38 +66,44 @@ export default function AddBtn({ id, onAdd }) {
         }}
       >
         {open && countAlert() == true && (
-          <>
-            <CartBadge
-              badgeContent={alertAmount}
-              color="primary"
-              overlap="circular"
-            />
-            <Alert
-              className="addAlert"
-              action={
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  size="small"
-                  onClick={() => {
-                    setIsOpen(false);
-                    setAlertAmount(0);
-                  }}
-                >
-                  <CloseIcon fontSize="inherit" />
-                </IconButton>
-              }
-              sx={{
-                mb: 0,
-                position: "absolute",
-                bottom: "1vh",
-                width: "80%",
-                alignItems: "center",
-              }}
-            >
-              Barang telah di tambah di Keranjang Beli
-            </Alert>
-          </>
+          // <Grow
+          //   in={open}
+          //   style={{ transformOrigin: "0 0 0" }}
+          //   {...(open ? { timeout: 1000 } : {})}
+          // >
+            <>
+              <CartBadge
+                badgeContent={alertAmount}
+                color="primary"
+                overlap="circular"
+              />
+              <Alert
+                className="addAlert"
+                action={
+                  <IconButton
+                    aria-label="close"
+                    color="inherit"
+                    size="small"
+                    onClick={() => {
+                      setIsOpen(false);
+                      setAlertAmount(0);
+                    }}
+                  >
+                    <CloseIcon fontSize="inherit" />
+                  </IconButton>
+                }
+                sx={{
+                  mb: 0,
+                  position: "absolute",
+                  bottom: "1vh",
+                  width: "80%",
+                  alignItems: "center",
+                }}
+              >
+                Barang telah di tambah di Keranjang Beli
+              </Alert>
+            </>
+          // </Grow>
         )}
       </Collapse>
     </section>
