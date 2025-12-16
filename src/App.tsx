@@ -16,24 +16,25 @@ import Shop from "./components/shop";
 import Contacts from "./components/contacts";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { FBXLoader } from "three/examples/jsm/Addons.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const scene = new THREE.Scene();
-// const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 0.1, 1000 );
-const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(40, 2, 0.1, 100);
 
 const renderer = new THREE.WebGLRenderer();
-renderer.setSize(window.innerWidth / 2.5, 300);
+renderer.setSize(window.innerWidth / 1.2, 350);
 
 const loader = new GLTFLoader();
+let mixer;
 // const canvas = document.querySelector("canvas");
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.set(0, 5, 0);
 controls.update();
 
 function frameArea(sizeToFitOnScreen, boxSize, boxCenter, camera) {
-  const halfSizeToFitOnScreen = sizeToFitOnScreen * 0.5;
-  const halfFovY = THREE.MathUtils.degToRad(camera.fov * 0.5);
+  const halfSizeToFitOnScreen = sizeToFitOnScreen * 1.8;
+  const halfFovY = THREE.MathUtils.degToRad(camera.fov * 1.8);
   const distance = halfSizeToFitOnScreen / Math.tan(halfFovY);
   // compute a unit vector that points in the direction the camera is now
   // from the center of the box
@@ -57,23 +58,27 @@ function frameArea(sizeToFitOnScreen, boxSize, boxCenter, camera) {
 }
 
 loader.load(
-  "../assets/Feeshy.glb",
+  "../assets/cleans.glb",
   function (gltf) {
     scene.add(gltf.scene);
+    mixer = new THREE.AnimationMixer(gltf.scene);
     const box = new THREE.Box3().setFromObject(gltf.scene);
 
-    console.log(gltf.animations);
+    console.log(gltf.animations[0]);
+    const anims = gltf.animations;
+    console.log(anims[0]);
+
+    anims.forEach(function (clip) {
+      const action = mixer.clipAction(clip);
+      action.play();
+    });
 
     const boxSize = box.getSize(new THREE.Vector3()).length();
     const boxCenter = box.getCenter(new THREE.Vector3());
     console.log(boxSize);
     console.log(boxCenter);
     console.log("finding fishy");
-    frameArea(boxSize * 1.2, boxSize, boxCenter, camera);
-
-    // controls.maxDistance = boxSize * 10;
-    // controls.target.copy( boxCenter );
-    // controls.update();
+    frameArea(boxSize * 1, boxSize, boxCenter, camera);
   },
   undefined,
   function (error) {
@@ -81,62 +86,23 @@ loader.load(
   }
 );
 
-const geometry = new THREE.BoxGeometry(6, 6, 6);
-const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
-const cube = new THREE.Mesh(geometry, material);
-// scene.add(cube);
-// console.log(
-//   new THREE.Box3().setFromObject(cube).getSize(new THREE.Vector3()).length()
-// );
-console.log("v");
-
-
-const skyColor = 0xB1E1FF; // light blue
-		const groundColor = 0xB97A20; // brownish orange
-		const intensity = 2;
-		const light = new THREE.HemisphereLight( skyColor, groundColor, intensity );
-		scene.add( light );
-
-
-// loader.load(
-//   "../assets/cartoon_lowpoly_small_city_free_pack.glb",
-//   function (gltf) {
-//     scene.add(gltf.scene);
-//     const box = new THREE.Box3().setFromObject(gltf.scene);
-
-//     const boxSize = box.getSize(new THREE.Vector3()).length();
-//     const boxCenter = box.getCenter(new THREE.Vector3());
-
-//     console.log(boxSize);
-//     console.log(boxCenter);
-//     console.log("finding model");
-//     frameArea( boxSize * 1.2, boxSize, boxCenter, camera );
-//   },
-//   undefined,
-//   function (error) {
-//     console.error(error);
-//   }
-// );
-
-function render(time) {
-  time *= 0.001; // convert time to seconds
-
-  cube.rotation.x = time;
-  cube.rotation.y = time;
-
-  renderer.render(scene, camera);
-
-  requestAnimationFrame(render);
-}
-
-requestAnimationFrame(render);
-camera.position.z = 10;
-
+const clock = new THREE.Clock();
 function animate() {
+  if (mixer) mixer.update(clock.getDelta());
   renderer.render(scene, camera);
 }
 
 renderer.setAnimationLoop(animate);
+
+const skyColor = 0xb1e1ff; // light blue
+const groundColor = 0xb97a20; // brownish orange
+const intensity = 2;
+const light = new THREE.HemisphereLight(skyColor, groundColor, intensity);
+scene.add(light);
+
+camera.position.z = 15;
+camera.position.x = 3000;
+// camera.position.y = 2000;
 
 function App() {
   const [count, setCount] = useState(0);
@@ -175,17 +141,15 @@ function App() {
       if (rem !== null) {
         rem.remove();
       }
-    document.querySelector("#root").appendChild(renderer.domElement);
-
+      document.querySelector(".D3wra").appendChild(renderer.domElement);
+      renderer.domElement.classList.add("D3Hero");
     }, []);
 
-
-    return <></>;
+    return <div className="D3wra"></div>;
   }
 
   return (
     <>
-      <RenderCube />
       <Header cartItems={cartItems} handleRemove={removeAllCart} />
       <Hero />
       <Sampler onAdd={handleAddToCart} />
@@ -193,6 +157,8 @@ function App() {
       <Shop onAdd={handleAddToCart} />
       <FAQ />
       <Contacts />
+      <RenderCube />
+
     </>
   );
 }
